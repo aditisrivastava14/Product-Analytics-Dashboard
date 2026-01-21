@@ -11,7 +11,7 @@ The goal was to go beyond basic dashboards and answer founder-level questions su
 
 The analysis focuses on **user behavior, conversion friction, and product-market fit signals** rather than just surface-level metrics.
 
----
+
 
 ## Dataset
 Event-level dataset representing user interactions with a product.
@@ -31,18 +31,17 @@ Scale:
 - 320,000+ events  
 - 12,000 users  
 
----
+
 
 ## Key Analyses Performed
 
 ### 1. Funnel Analysis
 Built a user-level funnel:
-
 visit → view → add_to_cart → checkout → purchase
 
 Identified where friction exists in the journey and how users progress across stages.
 
----
+
 
 ### 2. Time-to-Value (Time to Purchase)
 Calculated the number of days between first interaction and first purchase.
@@ -54,7 +53,7 @@ Key findings:
 
 This revealed that value is not communicated consistently early in the experience.
 
----
+
 
 ### 3. Behavioral Segmentation
 Users were segmented into:
@@ -64,7 +63,7 @@ Users were segmented into:
 
 Based on how quickly they converted.
 
----
+
 
 ### 4. Behavioral Insight (Core Finding)
 Compared effort before purchase:
@@ -79,7 +78,7 @@ This shows that:
 > High-quality users experience value quickly,  
 > while low-quality users struggle through prolonged browsing loops.
 
----
+
 
 ### 5. Early Behavior Analysis
 Analyzed first 5 events per user and found:
@@ -87,7 +86,7 @@ Analyzed first 5 events per user and found:
 - Slow users remain stuck in visit/view behavior  
 - Strong evidence of missing guidance toward activation
 
----
+
 
 ## Strategic Recommendations
 Based on the analysis, realistic product recommendations include:
@@ -100,7 +99,7 @@ Based on the analysis, realistic product recommendations include:
 
 This connects **data → product decisions → business outcomes**.
 
----
+
 
 ## Dashboard
 A 4-sheet Tableau dashboard was built focusing on:
@@ -110,9 +109,9 @@ A 4-sheet Tableau dashboard was built focusing on:
 - Behavior by User Segment  
 
 👉 Tableau Public Dashboard:  
-**[Add your Tableau Public link here]**
+**[(https://drive.google.com/file/d/1K3Dhix5dGM9zeiTALgMNZvb5mAxmocuD/view?usp=sharing)]**
 
----
+
 
 ## Tools Used
 - Python (Pandas, NumPy)
@@ -121,7 +120,7 @@ A 4-sheet Tableau dashboard was built focusing on:
 - Data Visualization
 - Behavioral Analytics
 
----
+
 
 ## Why this project is different
 This is not a simple visualization project.  
@@ -134,8 +133,8 @@ It demonstrates:
 
 Equivalent to a real analytics engagement for a startup.
 
----
+
 
 ## Author
-Aditi Srivastava  
+Aditi  
 
