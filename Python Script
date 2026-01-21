@@ -1,1 +1,99 @@
+import pandas as pd
+
+# =========================
+# 1. LOAD DATA
+# =========================
+
+# Update this path to your dataset filename
+df = pd.read_csv("your_dataset_filename.csv")
+
+# =========================
+# 2. DATETIME CLEANING
+# =========================
+
+df['event_datetime'] = pd.to_datetime(df['event_date'] + ' ' + df['event_time'])
+
+# =========================
+# 3. USER JOURNEY TABLE
+# =========================
+
+# First event and first purchase per user
+first_event = df.groupby('user_id')['event_datetime'].min()
+first_purchase = (
+    df[df['event_type'] == 'purchase']
+    .groupby('user_id')['event_datetime']
+    .min()
+)
+
+user_journey = pd.DataFrame({
+    'first_event': first_event,
+    'first_purchase': first_purchase
+})
+
+# =========================
+# 4. TIME TO PURCHASE
+# =========================
+
+user_journey['days_to_purchase'] = (
+    user_journey['first_purchase'] - user_journey['first_event']
+).dt.days
+
+# Drop users who never purchased
+user_journey = user_journey.dropna(subset=['days_to_purchase'])
+
+# =========================
+# 5. SEGMENT USERS (FAST / MEDIUM / SLOW)
+# =========================
+
+user_journey['segment'] = pd.qcut(
+    user_journey['days_to_purchase'],
+    q=3,
+    labels=['Fast', 'Medium', 'Slow']
+)
+
+# =========================
+# 6. EVENTS BEFORE PURCHASE
+# =========================
+
+df_sorted = df.sort_values(['user_id', 'event_datetime'])
+
+first_purchase_time = (
+    df_sorted[df_sorted['event_type'] == 'purchase']
+    .groupby('user_id')['event_datetime']
+    .min()
+)
+
+pre_purchase = df_sorted.merge(
+    first_purchase_time.rename('first_purchase_time'),
+    on='user_id',
+    how='left'
+)
+
+pre_purchase = pre_purchase[
+    pre_purchase['event_datetime'] <= pre_purchase['first_purchase_time']
+]
+
+events_before_purchase = pre_purchase.groupby('user_id').size()
+
+user_journey['events_before_purchase'] = events_before_purchase
+
+# =========================
+# 7. MERGE BACK TO MAIN DATASET
+# =========================
+
+final_df = df.merge(
+    user_journey[['days_to_purchase', 'segment', 'events_before_purchase']],
+    left_on='user_id',
+    right_index=True,
+    how='left'
+)
+
+# =========================
+# 8. EXPORT FINAL DATASET
+# =========================
+
+final_df.to_csv("startup_final_dataset.csv", index=False)
+
+print("✅ Final dataset exported as startup_final_dataset.csv")
+print(final_df.head())
 
