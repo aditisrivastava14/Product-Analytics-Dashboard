@@ -94,6 +94,6 @@ final_df = df.merge(
 
 final_df.to_csv("startup_final_dataset.csv", index=False)
 
-print("✅ Final dataset exported as startup_final_dataset.csv")
+print("Final dataset exported as startup_final_dataset.csv")
 print(final_df.head())
 
